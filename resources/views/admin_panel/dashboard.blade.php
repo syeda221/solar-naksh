@@ -478,205 +478,224 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Sales & Purchase Line Chart
-const salesPurchaseCtx = document.getElementById('salesPurchaseChart').getContext('2d');
-const monthlySalesData = @json($stats['monthlylocal_sales']);
-const monthlyPurchasesData = @json($stats['monthlyPurchases']);
+try {
+    const salesPurchaseCtx = document.getElementById('salesPurchaseChart').getContext('2d');
+    const monthlySalesData = @json($stats['monthlylocal_sales']);
+    const monthlyPurchasesData = @json($stats['monthlyPurchases']);
 
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const labels = monthlySalesData.map(item => months[item.month - 1] + ' ' + item.year);
-const salesData = monthlySalesData.map(item => item.total);
-const purchasesData = monthlyPurchasesData.map(item => item.total);
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const labels = monthlySalesData.map(item => months[item.month - 1] + ' ' + item.year);
+    const salesData = monthlySalesData.map(item => item.total);
+    const purchasesData = monthlyPurchasesData.map(item => item.total);
 
-new Chart(salesPurchaseCtx, {
-    type: 'line',
-    data: {
-        labels: labels,
-        datasets: [{
-            label: 'Sales',
-            data: salesData,
-            borderColor: '#F9A505',
-            backgroundColor: 'rgba(249, 165, 5, 0.1)',
-            tension: 0.4,
-            fill: true,
-            pointBackgroundColor: '#F9A505',
-            pointBorderColor: '#fff',
-            pointHoverRadius: 6
-        }, {
+    const hasSales = salesData.some(v => v > 0);
+    const hasPurchases = purchasesData.some(v => v > 0);
+
+    const datasets = [];
+    datasets.push({
+        label: 'Sales',
+        data: salesData,
+        borderColor: '#22c55e',
+        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+        tension: 0.4,
+        fill: true,
+        pointBackgroundColor: '#22c55e',
+        pointBorderColor: '#fff',
+        pointHoverRadius: 6
+    });
+    if (hasPurchases) {
+        datasets.push({
             label: 'Purchase',
             data: purchasesData,
-            borderColor: '#f59e0b',
-            backgroundColor: 'rgba(245, 158, 11, 0.1)',
+            borderColor: '#ef4444',
+            backgroundColor: 'rgba(239, 68, 68, 0.1)',
             tension: 0.4,
             fill: true,
-            pointBackgroundColor: '#f59e0b',
+            pointBackgroundColor: '#ef4444',
             pointBorderColor: '#fff',
             pointHoverRadius: 6
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: {
-                display: true,
-                position: 'top'
-            },
-            tooltip: {
-                callbacks: {
-                    label: function(context) {
-                        return context.dataset.label + ': ' + formatAmount(context.parsed.y);
-                    }
-                }
-            }
-        },
-        scales: {
-            y: {
-                beginAtZero: true,
-                ticks: {
-                    callback: function(value) {
-                        return formatAmount(value);
-                    }
-                }
-            }
-        }
+        });
     }
-});
 
-// Payment Status Donut Chart
-const paymentStatusCtx = document.getElementById('paymentStatusChart').getContext('2d');
-const paymentStatus = @json($stats['paymentStatus']);
-
-new Chart(paymentStatusCtx, {
-    type: 'doughnut',
-    data: {
-        labels: ['Paid', 'Unpaid', 'Pending'],
-        datasets: [{
-            data: [
-                paymentStatus.paid,
-                paymentStatus.unpaid,
-                paymentStatus.pending
-            ],
-            backgroundColor: [
-                '#10b981',  // Emerald for Paid
-                '#ef4444',  // Rose for Unpaid
-                '#64748b'   // Slate for Pending
-            ],
-            borderWidth: 0,
-            hoverOffset: 10
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-            legend: {
-                position: 'bottom'
-            },
-            tooltip: {
-                callbacks: {
-                    label: function(context) {
-                        const label = context.label || '';
-                        const value = context.parsed || 0;
-                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                        const percentage = ((value / total) * 100).toFixed(1);
-                        return label + ': ' + value + ' (' + percentage + '%)';
-                    }
-                }
-            }
-        }
-    }
-});
-
-// Top Selling Items Pie Chart (Simple)
-const topSellingItemsCtx = document.getElementById('categorySalesChart').getContext('2d');
-const topSellingItems = @json($stats['topSellingItems']);
-
-console.log('Top Items:', topSellingItems); // ✅ Debug
-
-if (topSellingItems && topSellingItems.length > 0) {
-    new Chart(topSellingItemsCtx, {
-        type: 'pie',
-        data: {
-            labels: topSellingItems.map(item => item.item_name),
-            datasets: [{
-                data: topSellingItems.map(item => parseFloat(item.total_sales)),
-                backgroundColor: [
-                    '#FF6384',
-                    '#36A2EB',
-                    '#FFCE56',
-                    '#4BC0C0',
-                    '#9966FF',
-                    '#FF9F40'
-                ],
-                borderWidth: 2,
-                borderColor: '#fff'
-            }]
-        },
+    new Chart(salesPurchaseCtx, {
+        type: 'line',
+        data: { labels: labels, datasets: datasets },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: {
-                    position: 'bottom'
-                },
+                legend: { display: true, position: 'top' },
                 tooltip: {
                     callbacks: {
                         label: function(context) {
-                            return context.label + ': ' + formatAmount(context.parsed);
+                            return context.dataset.label + ': ' + formatAmount(context.parsed.y);
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return formatAmount(value);
                         }
                     }
                 }
             }
         }
     });
-} else {
-    document.getElementById('categorySalesChart').parentElement.innerHTML =
-        '<p class="text-center text-muted mt-5">No sales data yet</p>';
+} catch (e) {
+    console.error('Sales/Purchase chart error:', e);
+}
+
+// Payment Status Donut Chart
+try {
+    const paymentStatusCtx = document.getElementById('paymentStatusChart').getContext('2d');
+    const paymentStatus = @json($stats['paymentStatus']);
+
+    const totalPayments = paymentStatus.paid + paymentStatus.unpaid + paymentStatus.pending;
+
+    if (totalPayments === 0) {
+        document.getElementById('paymentStatusChart').parentElement.innerHTML =
+            '<p class="text-center text-muted mt-5">No payment data yet</p>';
+    } else {
+        new Chart(paymentStatusCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Paid', 'Unpaid', 'Pending'],
+                datasets: [{
+                    data: [
+                        paymentStatus.paid,
+                        paymentStatus.unpaid,
+                        paymentStatus.pending
+                    ],
+                    backgroundColor: [
+                        '#10b981',
+                        '#ef4444',
+                        '#64748b'
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.parsed || 0;
+                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : '0.0';
+                                return label + ': ' + value + ' (' + percentage + '%)';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+} catch (e) {
+    console.error('Payment status chart error:', e);
+}
+
+// Top Selling Items Pie Chart (Simple)
+try {
+    const topSellingItemsCtx = document.getElementById('categorySalesChart').getContext('2d');
+    const topSellingItems = @json($stats['topSellingItems']);
+
+    if (topSellingItems && topSellingItems.length > 0) {
+        new Chart(topSellingItemsCtx, {
+            type: 'pie',
+            data: {
+                labels: topSellingItems.map(item => item.item_name),
+                datasets: [{
+                    data: topSellingItems.map(item => parseFloat(item.total_sales)),
+                    backgroundColor: [
+                        '#FF6384', '#36A2EB', '#FFCE56',
+                        '#4BC0C0', '#9966FF', '#FF9F40'
+                    ],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + formatAmount(context.parsed);
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    } else {
+        document.getElementById('categorySalesChart').parentElement.innerHTML =
+            '<p class="text-center text-muted mt-5">No sales data yet</p>';
+    }
+} catch (e) {
+    console.error('Category sales chart error:', e);
 }
 
 // Top Products Bar Chart
-const topProductsCtx = document.getElementById('topProductsChart').getContext('2d');
-const topProducts = @json($stats['topProducts']);
+try {
+    const topProductsCtx = document.getElementById('topProductsChart').getContext('2d');
+    const topProducts = @json($stats['topProducts']);
 
-new Chart(topProductsCtx, {
-    type: 'bar',
-    data: {
-        labels: topProducts.map(item => item.item_name),
-        datasets: [{
-            label: 'Revenue',
-            data: topProducts.map(item => item.total_revenue),
-            backgroundColor: 'rgba(249, 165, 5, 0.8)',
-            borderColor: '#F9A505',
-            borderRadius: 8,
-            borderWidth: 0
-        }]
-    },
-    options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        indexAxis: 'y',
-        plugins: {
-            legend: {
-                display: false
+    if (topProducts && topProducts.length > 0) {
+        new Chart(topProductsCtx, {
+            type: 'bar',
+            data: {
+                labels: topProducts.map(item => item.item_name),
+                datasets: [{
+                    label: 'Revenue',
+                    data: topProducts.map(item => item.total_revenue),
+                    backgroundColor: 'rgba(249, 165, 5, 0.8)',
+                    borderColor: '#F9A505',
+                    borderRadius: 8,
+                    borderWidth: 0
+                }]
             },
-            tooltip: {
-                callbacks: {
-                    label: function(context) {
-                        return 'Revenue: ' + formatAmount(context.parsed.x);
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return 'Revenue: ' + formatAmount(context.parsed.x);
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return formatAmount(value);
+                            }
+                        }
                     }
                 }
             }
-        },
-        scales: {
-            x: {
-                beginAtZero: true,
-                ticks: {
-                    callback: function(value) {
-                        return formatAmount(value);
-                    }
-                }
-            }
-        }
+        });
+    } else {
+        document.getElementById('topProductsChart').parentElement.innerHTML =
+            '<p class="text-center text-muted mt-5">No product sales data yet</p>';
     }
-});
+} catch (e) {
+    console.error('Top products chart error:', e);
+}
 </script>

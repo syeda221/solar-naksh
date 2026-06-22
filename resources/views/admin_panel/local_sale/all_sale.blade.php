@@ -31,8 +31,9 @@
     <col style="width:95px">
     <col>
     <col style="width:105px">
+    <col style="width:70px">
     <col style="width:80px">
-    <col style="width:90px">
+    <col style="width:100px">
 </colgroup>
 <thead class="table-light text-center">
 <tr>
@@ -42,6 +43,7 @@
     <th>Phone</th>
     <th>Items</th>
     <th>Net Amount</th>
+    <th>Sale</th>
     <th>Status</th>
     <th>Actions</th>
 </tr>
@@ -86,6 +88,14 @@
     <td class="fw-bold text-end">{{ number_format($sale->net_amount, 2) }}</td>
 
     <td class="text-center">
+        @if($sale->status === 'Sold')
+            <span class="badge bg-success">Sold</span>
+        @else
+            <span class="badge bg-warning text-dark">Invoiced</span>
+        @endif
+    </td>
+
+    <td class="text-center">
         @if($sale->job_status == 'pending')
             <span class="badge bg-secondary">Pending</span>
         @elseif($sale->job_status == 'ready')
@@ -118,6 +128,14 @@
                         <i class="fa fa-edit me-2"></i>Edit
                     </a>
                 </li>
+                @if($sale->status === 'Invoiced')
+                    <li>
+                        <a class="dropdown-item text-success" href="javascript:void(0);"
+                           onclick="convertToSold({{ $sale->id }}, '{{ $sale->invoice_number }}')">
+                            <i class="fa fa-check-circle me-2"></i>Convert to Sold
+                        </a>
+                    </li>
+                @endif
                 <li><hr class="dropdown-divider"></li>
                 @if($sale->job_status == 'ready')
                     <li>
@@ -147,7 +165,7 @@
 </tr>
 @empty
 <tr>
-    <td colspan="8" class="text-center text-muted py-4">
+    <td colspan="9" class="text-center text-muted py-4">
         No Job Orders Found
     </td>
 </tr>
@@ -230,12 +248,63 @@ document.addEventListener('DOMContentLoaded', function() {
                             title: 'Error',
                             text: 'An error occurred'
                         });
-                    });
-                }
-            });
-        });
-    });
-});
-</script>
+253:                     });
+254:                 }
+255:             });
+256:         });
+257:     });
+258: 
+259:     // Convert Invoiced sale to Sold (deduct stock)
+260:     window.convertToSold = function(saleId, invoiceNo) {
+261:         Swal.fire({
+262:             title: 'Convert to Sold?',
+263:             text: `This will deduct stock for invoice ${invoiceNo}. This cannot be undone.`,
+264:             icon: 'warning',
+265:             showCancelButton: true,
+266:             confirmButtonColor: '#28a745',
+267:             cancelButtonColor: '#6c757d',
+268:             confirmButtonText: 'Yes, Convert to Sold',
+269:             cancelButtonText: 'Cancel'
+270:         }).then((result) => {
+271:             if (result.isConfirmed) {
+272:                 fetch(`/local/sale/convert-to-sold/${saleId}`, {
+273:                     method: 'POST',
+274:                     headers: {
+275:                         'Content-Type': 'application/json',
+276:                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+277:                     }
+278:                 })
+279:                 .then(response => response.json())
+280:                 .then(data => {
+281:                     if (data.success) {
+282:                         Swal.fire({
+283:                             icon: 'success',
+284:                             title: 'Converted!',
+285:                             text: data.message || 'Sale converted to Sold and stock deducted',
+286:                             timer: 2000,
+287:                             showConfirmButton: false
+288:                         }).then(() => {
+289:                             location.reload();
+290:                         });
+291:                     } else {
+292:                         Swal.fire({
+293:                             icon: 'error',
+294:                             title: 'Error',
+295:                             text: data.message || 'Failed to convert'
+296:                         });
+297:                     }
+298:                 })
+299:                 .catch(error => {
+300:                     console.error('Error:', error);
+301:                     Swal.fire({
+302:                         icon: 'error',
+303:                         title: 'Error',
+304:                         text: 'An error occurred'
+305:                     });
+306:                 });
+307:             }
+308:         });
+309:     };
+310: </script>
 
 @include('admin_panel.include.footer_include')

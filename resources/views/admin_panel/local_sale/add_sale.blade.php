@@ -320,7 +320,11 @@
                 </div>
 
                 <input type="hidden" name="net_amount" id="netAmount">
-                <button class="btn btn-primary">Save Job Order</button>
+                <input type="hidden" name="status" id="saleStatus" value="Invoiced">
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Save Invoice</button>
+                    <button type="submit" class="btn btn-success" onclick="document.getElementById('saleStatus').value='Sold'">Sell Now</button>
+                </div>
             </form>
         </div>
     </div>

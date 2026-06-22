@@ -1,6 +1,6 @@
 /* ============================================
-   Green Vision – 60/30/10 Theme Override
-   60% White (#fff) · 30% Dark (#1a1a2e) · 10% Green (#1c9262)
+   Naksh Solar Energy – 60/30/10 Theme Override
+    60% White (#fff) · 30% Navy (#0a2650) · 10% Golden (#F9A505)
    ============================================ */
 
 /* ========== CORE COLOR VARIABLES ========== */
@@ -11,16 +11,16 @@
 }
 
 :root {
-    --gv-green: #1c9262;
-    --gv-green-hover: #157a52;
-    --gv-green-active: #0f5e3e;
-    --gv-green-light: #e8f5ef;
-    --gv-green-rgb: 28, 146, 98;
-    --gv-dark: #1a1a2e;
-    --gv-dark-light: #16213e;
-    --gv-dark-lighter: #2a2a4e;
+    --gv-green: #F9A505;
+    --gv-green-hover: #d48d04;
+    --gv-green-active: #b07803;
+    --gv-green-light: #fef5e6;
+    --gv-green-rgb: 249, 165, 5;
+    --gv-dark: #0a2650;
+    --gv-dark-light: #071d40;
+    --gv-dark-lighter: #1a3870;
     --gv-white: #ffffff;
-    --gv-off-white: #f8faf9;
+    --gv-off-white: #f5f7fa;
 }
 
 /* ========== SIDEBAR ========== */
@@ -162,14 +162,14 @@
 .btn-info:focus {
     background-color: var(--gv-dark-light) !important;
     border-color: var(--gv-dark-light) !important;
-    box-shadow: 0 4px 12px rgba(26, 26, 46, 0.3) !important;
+    box-shadow: 0 4px 12px rgba(10, 38, 80, 0.3) !important;
     color: #fff !important;
 }
 
 .btn-info:active,
 .btn-info.active {
-    background-color: #0f0f23 !important;
-    border-color: #0f0f23 !important;
+    background-color: #061d40 !important;
+    border-color: #061d40 !important;
     color: #fff !important;
 }
 
@@ -471,8 +471,8 @@ input[type="radio"]:checked {
 }
 
 .alert-info {
-    background-color: rgba(26, 26, 46, 0.08) !important;
-    border-color: rgba(26, 26, 46, 0.2) !important;
+    background-color: rgba(10, 38, 80, 0.08) !important;
+    border-color: rgba(10, 38, 80, 0.2) !important;
     color: var(--gv-dark) !important;
 }
 

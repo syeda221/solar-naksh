@@ -1,19 +1,19 @@
 <style>
     /* Active Link Styles */
     #sidebar-menu ul li.active > a {
-        background-color: rgba(40, 167, 69, 0.15) !important; /* Transparent dark green background */
-        color: #ffffff !important; /* White text */
+        background-color: rgba(249, 165, 5, 0.15) !important;
+        color: #ffffff !important;
         font-weight: 600;
         border-radius: 6px;
     }
     #sidebar-menu ul li.active > a i {
-        color: #28a745 !important; /* Green icon */
+        color: #F9A505 !important;
     }
-    
+
     /* Submenu Active Styles */
     #sidebar-menu ul li.submenu ul li.active > a {
         background-color: transparent !important;
-        color: #28a745 !important;
+        color: #F9A505 !important;
     }
 </style>
 

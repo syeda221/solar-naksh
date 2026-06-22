@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Login </title>
+    <title>Naksh Solar Energy Login</title>
     <style>
         @import url('https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap');
 
@@ -46,7 +46,7 @@
             position: relative;
             font-size: 22px;
             font-weight: 600;
-            color: #1a1a2e;
+            color: #103770;
         }
 
         .wrapper h2::before {
@@ -57,7 +57,7 @@
             height: 3px;
             width: 48px;
             border-radius: 12px;
-            background: #1c9262;
+            background: #F9A505;
         }
 
         .wrapper form {
@@ -100,7 +100,7 @@
 
         .input-box input:focus,
         .input-box input:valid {
-            border-color: #1c9262;
+            border-color: #F9A505;
         }
 
         form .policy {
@@ -119,12 +119,12 @@
             color: #fff;
             letter-spacing: 1px;
             border: none;
-            background: #1c9262;
+            background: #F9A505;
             cursor: pointer;
         }
 
         .input-box.button input:hover {
-            background: #157a52;
+            background: #d48d04;
         }
 
         form .text h3 {
@@ -134,7 +134,7 @@
         }
 
         form .text h3 a {
-            color: #1c9262;
+            color: #F9A505;
             text-decoration: none;
         }
 
@@ -158,7 +158,7 @@
     </style>
     <div class="wrapper">
         <div style="width:100%; text-align:center;">
-            <h2> Green Vision Login</h2>
+            <h2>Naksh Solar Energy Login</h2>
             {{-- <img src="logo.png" alt="image" style="width: 250px;"> --}}
 
         </div>

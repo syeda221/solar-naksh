@@ -2,11 +2,11 @@
 
 <style>
     :root {
-        --primary-gradient: linear-gradient(135deg, #1c9262 0%, #157a52 100%);
-        --secondary-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        --primary-gradient: linear-gradient(135deg, #F9A505 0%, #d48d04 100%);
+        --secondary-gradient: linear-gradient(135deg, #0a2650 0%, #071d40 100%);
         --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
         --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-        --info-gradient: linear-gradient(135deg, #22a06b 0%, #1c9262 100%);
+        --info-gradient: linear-gradient(135deg, #F9A505 0%, #d48d04 100%);
         --purple-gradient: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
         --glass-bg: rgba(255, 255, 255, 0.95);
         --glass-border: rgba(255, 255, 255, 0.2);
@@ -88,7 +88,7 @@
 
     .card-title {
         font-weight: 700;
-        color: #1a1a2e;
+        color: #0a2650;
         font-size: 1.125rem !important;
     }
 
@@ -122,7 +122,7 @@
 
     .welcome-header h3 {
         font-weight: 800;
-        color: #1a1a2e;
+        color: #0a2650;
         margin-bottom: 8px;
     }
 
@@ -494,11 +494,11 @@ new Chart(salesPurchaseCtx, {
         datasets: [{
             label: 'Sales',
             data: salesData,
-            borderColor: '#1c9262',
-            backgroundColor: 'rgba(28, 146, 98, 0.1)',
+            borderColor: '#F9A505',
+            backgroundColor: 'rgba(249, 165, 5, 0.1)',
             tension: 0.4,
             fill: true,
-            pointBackgroundColor: '#1c9262',
+            pointBackgroundColor: '#F9A505',
             pointBorderColor: '#fff',
             pointHoverRadius: 6
         }, {
@@ -645,8 +645,8 @@ new Chart(topProductsCtx, {
         datasets: [{
             label: 'Revenue',
             data: topProducts.map(item => item.total_revenue),
-            backgroundColor: 'rgba(28, 146, 98, 0.8)',
-            borderColor: '#1c9262',
+            backgroundColor: 'rgba(249, 165, 5, 0.8)',
+            borderColor: '#F9A505',
             borderRadius: 8,
             borderWidth: 0
         }]

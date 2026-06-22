@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome - Green Vision Software</title>
+    <title>Welcome - Naksh Solar Energy</title>
     <!-- Google Fonts (Poppins) -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -23,8 +23,8 @@
         }
 
         /* ── 60% White — used as base text color on dark bg ── */
-        /* ── 30% Dark (#1a1a2e) — hero overlay & card accents ── */
-        /* ── 10% Green (#1c9262) — CTA buttons, accents ── */
+        /* ── 30% Navy (#0a2650) — hero overlay & card accents ── */
+        /* ── 10% Golden (#F9A505) — CTA buttons, accents ── */
 
         /* ── Full-Screen Hero ── */
         .hero {
@@ -43,7 +43,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(160deg, rgba(26, 26, 46, 0.85) 0%, rgba(15, 15, 15, 0.75) 50%, rgba(28, 146, 98, 0.25) 100%);
+            background: linear-gradient(160deg, rgba(10, 38, 80, 0.85) 0%, rgba(15, 15, 15, 0.75) 50%, rgba(249, 165, 5, 0.2) 100%);
             z-index: 1;
         }
 
@@ -57,8 +57,8 @@
                 radial-gradient(2px 2px at 40% 70%, rgba(255,255,255,0.1) 0%, transparent 100%),
                 radial-gradient(2px 2px at 60% 20%, rgba(255,255,255,0.12) 0%, transparent 100%),
                 radial-gradient(2px 2px at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 100%),
-                radial-gradient(3px 3px at 10% 80%, rgba(28,146,98,0.2) 0%, transparent 100%),
-                radial-gradient(3px 3px at 90% 10%, rgba(28,146,98,0.15) 0%, transparent 100%);
+                radial-gradient(3px 3px at 10% 80%, rgba(249,165,5,0.25) 0%, transparent 100%),
+                radial-gradient(3px 3px at 90% 10%, rgba(249,165,5,0.2) 0%, transparent 100%);
             z-index: 1;
             animation: floatParticles 20s ease-in-out infinite alternate;
         }
@@ -105,7 +105,7 @@
             transform: translateX(-50%);
             width: 60%;
             height: 2px;
-            background: linear-gradient(90deg, transparent, #1c9262, transparent);
+            background: linear-gradient(90deg, transparent, #F9A505, transparent);
             border-radius: 2px;
         }
 
@@ -134,7 +134,7 @@
         }
 
         .title-accent {
-            color: #1c9262;
+            color: #F9A505;
         }
 
         /* ── Subtitle ── */
@@ -150,7 +150,7 @@
         .divider {
             width: 50px;
             height: 3px;
-            background: #1c9262;
+            background: #F9A505;
             border-radius: 3px;
             margin: 0 auto 32px auto;
         }
@@ -167,7 +167,7 @@
             text-transform: uppercase;
             letter-spacing: 1.5px;
             color: #ffffff;
-            background: linear-gradient(135deg, #1c9262 0%, #15785a 100%);
+            background: linear-gradient(135deg, #F9A505 0%, #d48d04 100%);
             border: none;
             border-radius: 50px;
             text-decoration: none;
@@ -175,18 +175,18 @@
             position: relative;
             overflow: hidden;
             transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-            box-shadow: 0 4px 15px rgba(28, 146, 98, 0.35);
+            box-shadow: 0 4px 15px rgba(249, 165, 5, 0.35);
         }
 
         .btn-cta:hover {
             transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 8px 30px rgba(28, 146, 98, 0.5);
-            background: linear-gradient(135deg, #20a76f 0%, #1c9262 100%);
+            box-shadow: 0 8px 30px rgba(249, 165, 5, 0.5);
+            background: linear-gradient(135deg, #e89905 0%, #F9A505 100%);
         }
 
         .btn-cta:active {
             transform: translateY(-1px) scale(1.01);
-            box-shadow: 0 4px 12px rgba(28, 146, 98, 0.3);
+            box-shadow: 0 4px 12px rgba(249, 165, 5, 0.3);
         }
 
         /* ── Button Shine Effect ── */
@@ -277,7 +277,7 @@
 
             <!-- Title -->
             <h1 class="title">
-                Welcome to <span class="title-accent">Green Vision</span> Software
+                Welcome to <span class="title-accent">Naksh Solar</span> Energy
             </h1>
 
             <!-- Divider -->
@@ -305,7 +305,7 @@
         </div>
 
         <!-- Footer -->
-        <p class="footer-text">© {{ date('Y') }} Green Vision Software. All rights reserved.</p>
+        <p class="footer-text">© {{ date('Y') }} Naksh Solar Energy. All rights reserved.</p>
 
     </section>
 

@@ -15,10 +15,10 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-[#1a1a2e]">
+        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-[#0a2650]">
             <div>
                 <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-[#1c9262]" />
+                    <x-application-logo class="w-20 h-20 fill-current text-[#F9A505]" />
                 </a>
             </div>
 

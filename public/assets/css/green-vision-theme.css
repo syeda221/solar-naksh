@@ -24,65 +24,67 @@
 }
 
 /* ========== SIDEBAR ========== */
-.sidebar {
-    background: var(--gv-dark) !important;
-}
-
-.sidebar-inner {
-    background: var(--gv-dark) !important;
-}
-
+.sidebar,
+.sidebar-inner,
 .sidebar .sidebar-inner .slimScrollDiv {
     background: var(--gv-dark) !important;
 }
 
-.sidebar-menu ul li a {
+/* Top-level links */
+.sidebar .sidebar-menu > ul > li > a {
     color: #c8d0da !important;
     transition: all 0.25s ease;
 }
 
-.sidebar-menu ul li a:hover {
+.sidebar .sidebar-menu > ul > li > a:hover {
     color: #ffffff !important;
     background: rgba(var(--gv-green-rgb), 0.15) !important;
 }
 
-.sidebar-menu ul li.active > a,
-.sidebar-menu ul li a.active {
+.sidebar .sidebar-menu > ul > li > a.active,
+.sidebar .sidebar-menu > ul > li.active a {
     color: #ffffff !important;
     background: rgba(var(--gv-green-rgb), 0.2) !important;
     border-left: 3px solid var(--gv-green);
 }
 
-.sidebar-menu ul li.active > a i,
-.sidebar-menu ul li a.active i {
+.sidebar .sidebar-menu > ul > li.active a i,
+.sidebar .sidebar-menu > ul > li > a.active i {
     color: var(--gv-green) !important;
 }
 
-.sidebar-menu ul li a i {
+.sidebar .sidebar-menu > ul > li > a i {
     color: #8a95a5 !important;
     transition: color 0.25s ease;
 }
 
-.sidebar-menu ul li a:hover i {
+.sidebar .sidebar-menu > ul > li > a:hover i {
     color: var(--gv-green) !important;
 }
 
-/* Submenu */
-.sidebar-menu ul li.submenu ul {
+/* Submenu container */
+.sidebar .sidebar-menu > ul > li.submenu ul {
     background: var(--gv-dark-light) !important;
 }
 
-.sidebar-menu ul li.submenu ul li a {
+/* Submenu links */
+.sidebar .sidebar-menu > ul > li.submenu ul li a {
     color: #a0aab5 !important;
 }
 
-.sidebar-menu ul li.submenu ul li a:hover {
+.sidebar .sidebar-menu > ul > li.submenu ul li a:hover {
     color: var(--gv-green) !important;
     background: rgba(var(--gv-green-rgb), 0.08) !important;
 }
 
-.sidebar-menu ul li.submenu ul li a.active {
+.sidebar .sidebar-menu > ul > li.submenu ul li a.active {
     color: var(--gv-green) !important;
+}
+
+.sidebar .sidebar-menu > ul > li.submenu ul li a.active:after,
+.sidebar .sidebar-menu > ul > li.submenu ul li a:hover:after {
+    background: var(--gv-green) !important;
+    border-color: var(--gv-green) !important;
 }
 
 .sidebar-menu .menu-arrow::before {
